@@ -1,36 +1,154 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PDF FlowbitAI - Invoice Processing System
 
-## Getting Started
+A full-stack application for uploading, viewing, and extracting data from PDF invoices using AI.
 
-First, run the development server:
+## Features
+
+- 📄 PDF Upload and Viewing
+- 🤖 AI-powered Invoice Data Extraction (Gemini/Groq)
+- ✏️ Invoice Data Editing
+- 💾 Invoice Storage and Management
+- 🔍 Search Functionality
+
+## Tech Stack
+
+- **Frontend**: Next.js 15, React 19, Tailwind CSS
+- **Backend**: Express.js, Node.js
+- **Database**: MongoDB
+- **File Upload**: Multer
+- **PDF Processing**: react-pdf
+
+## Prerequisites
+
+- Node.js (v18 or higher)
+- MongoDB (running locally or connection string)
+- npm or yarn
+
+## Setup Instructions
+
+### 1. Install Dependencies
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# Install root dependencies
+npm install
+
+# Install API dependencies
+cd apps/api
+npm install
+
+# Install Web dependencies
+cd ../web
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Environment Configuration
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Create a `.env` file in the `apps/api` directory:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```env
+PORT=4000
+MONGODB_URI=mongodb://localhost:27017/invoice-app
+DB_NAME=invoice-app
+NODE_ENV=development
+```
 
-## Learn More
+### 3. Start MongoDB
 
-To learn more about Next.js, take a look at the following resources:
+Make sure MongoDB is running on your system:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+# If using local MongoDB
+mongod
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+# Or use MongoDB Atlas connection string in .env
+```
 
-## Deploy on Vercel
+### 4. Start the Applications
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+#### Option 1: Start both apps simultaneously
+```bash
+npm run dev
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+#### Option 2: Start apps individually
+```bash
+# Terminal 1 - Start API server
+npm run dev:api
+
+# Terminal 2 - Start Web app
+npm run dev:web
+```
+
+### 5. Access the Application
+
+- **Web App**: http://localhost:3000
+- **API Server**: http://localhost:4000
+
+## Usage
+
+1. **Upload PDF**: Navigate to the invoices page and upload a PDF file
+2. **View PDF**: The uploaded PDF will be displayed in the viewer
+3. **Extract Data**: Click "Extract with Gemini" or "Extract with Groq" to extract invoice data
+4. **Edit Data**: Review and edit the extracted invoice information
+5. **Save Invoice**: Save the processed invoice to the database
+
+## API Endpoints
+
+- `POST /upload` - Upload PDF file
+- `POST /extract` - Extract invoice data from uploaded PDF
+- `GET /invoices` - Get all invoices
+- `POST /invoices` - Create new invoice
+- `PUT /invoices/:id` - Update invoice
+- `DELETE /invoices/:id` - Delete invoice
+
+## Project Structure
+
+```
+pdf_flowbitai/
+├── apps/
+│   ├── api/                 # Express.js API server
+│   │   ├── upload/          # File upload routes
+│   │   ├── extract/         # Data extraction routes
+│   │   ├── invoices/        # Invoice CRUD routes
+│   │   └── lib/            # API utilities
+│   └── web/                # Next.js web application
+│       ├── app/            # App router pages
+│       ├── components/     # React components
+│       └── lib/           # Client-side utilities
+├── package.json           # Root package.json
+└── turbo.json            # Turborepo configuration
+```
+
+## Development
+
+The project uses Turborepo for monorepo management. You can run commands for specific apps:
+
+```bash
+# Run web app only
+turbo run dev --filter=web
+
+# Run API only
+turbo run dev --filter=api
+
+# Build all apps
+turbo run build
+```
+
+## Troubleshooting
+
+1. **MongoDB Connection Issues**: Ensure MongoDB is running and the connection string is correct
+2. **File Upload Issues**: Check file size limits (25MB max) and file type (PDF only)
+3. **Port Conflicts**: Make sure ports 3000 and 4000 are available
+4. **Dependencies**: Run `npm install` in both app directories if you encounter module errors
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Test thoroughly
+5. Submit a pull request
+
+## License
+
+MIT License
